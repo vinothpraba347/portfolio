@@ -1,50 +1,23 @@
-"use client";
-
-import { type ReactNode, useState, useEffect } from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { CursorGlow } from "@/components/effects/CursorGlow";
-import { FloatingGradients } from "@/components/effects/FloatingGradients";
-import { MouseSpotlight } from "@/components/effects/MouseSpotlight";
-import { ParticleBackground } from "@/components/effects/ParticleBackground";
-import { BootScreen } from "@/components/effects/BootScreen";
-import { CommandPalette } from "@/components/command-palette/CommandPalette";
-import { useLenis } from "@/hooks/useLenis";
+import { type ReactNode } from "react";
+import { Masthead } from "@/components/layout/Masthead";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 export function AppShell({ children }: { children: ReactNode }) {
-  useLenis();
-  const [booted, setBooted] = useState(false);
-  const [hasBooted, setHasBooted] = useState(false);
-
-  useEffect(() => {
-    const stored = sessionStorage.getItem("vinoth-ai-booted");
-    if (stored === "true") {
-      setBooted(true);
-      setHasBooted(true);
-    }
-  }, []);
-
-  const handleBootComplete = () => {
-    setBooted(true);
-    setHasBooted(true);
-    sessionStorage.setItem("vinoth-ai-booted", "true");
-  };
-
   return (
-    <>
-      {!hasBooted && <BootScreen onComplete={handleBootComplete} />}
-      <ParticleBackground />
-      <FloatingGradients />
-      <MouseSpotlight />
-      <CursorGlow />
-      {booted && (
-        <>
-          <Navbar />
-          <CommandPalette />
-        </>
-      )}
-      <main className="relative z-10 pt-16">{children}</main>
-      <Footer />
-    </>
+    <MotionProvider>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:bg-paper focus:px-4 focus:py-2 focus:text-sm focus:text-coal"
+      >
+        Skip to content
+      </a>
+      <div className="grain" aria-hidden="true" />
+      <Masthead />
+      <main id="main" className="pt-16">
+        {children}
+      </main>
+      <SiteFooter />
+    </MotionProvider>
   );
 }

@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "../styles/globals.css";
 import { AppShell } from "@/components/layout/AppShell";
+import { personal } from "@/data/personal";
+import { site } from "@/data/site";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,43 +27,60 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Vinoth P — AI Operating System",
-    template: "%s · Vinoth AI",
+    default: "Vinoth Praba — Frontend Systems Engineer",
+    template: "%s · Vinoth Praba",
   },
-  description:
-    "Software Engineer building enterprise frontend systems with React, Next.js, TypeScript, and AI-assisted development. Explore my projects, skills, and experience.",
+  description: site.description,
   keywords: [
-    "Vinoth P",
+    "Vinoth Praba",
     "Software Engineer",
+    "Frontend Systems Engineer",
     "React Developer",
     "Next.js Developer",
     "TypeScript",
-    "Frontend Engineer",
     "Bangalore",
-    "AI Assisted Development",
     "Enterprise Frontend",
-    "Micro Frontends",
+    "Design Systems",
     "Healthcare Applications",
   ],
-  authors: [{ name: "Vinoth P" }],
-  creator: "Vinoth P",
-  metadataBase: new URL("https://vinoth-ai.vercel.app"),
+  authors: [{ name: "Vinoth Praba" }],
+  creator: "Vinoth Praba",
+  metadataBase: new URL(site.url),
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Vinoth P — AI Operating System",
+    title: "Vinoth Praba — Frontend Systems Engineer",
     description:
-      "Software Engineer building enterprise frontend systems. Explore my AI-powered portfolio.",
+      "Frontend systems engineer building complex product interfaces with React, Next.js, and TypeScript.",
     type: "website",
     locale: "en_US",
-    siteName: "Vinoth AI",
+    siteName: "Vinoth Praba",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vinoth P — AI Operating System",
-    description: "Software Engineer building enterprise frontend systems.",
+    title: "Vinoth Praba — Frontend Systems Engineer",
+    description:
+      "Frontend systems engineer building complex product interfaces with React, Next.js, and TypeScript.",
   },
   robots: { index: true, follow: true },
-  icons: {
-    icon: "/favicon.ico",
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Vinoth Praba",
+  jobTitle: personal.title,
+  description: personal.summary,
+  email: personal.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangalore",
+    addressCountry: "IN",
+  },
+  url: site.url,
+  sameAs: [personal.linkedin, personal.github],
+  worksFor: {
+    "@type": "Organization",
+    name: "Grasko Solutions",
   },
 };
 
@@ -63,9 +90,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans antialiased bg-bg text-text-primary min-h-screen">
+      <body className="min-h-screen bg-coal font-sans text-paper antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <AppShell>{children}</AppShell>
       </body>
     </html>

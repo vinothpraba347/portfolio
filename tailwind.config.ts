@@ -2,71 +2,68 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: "class",
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        bg: {
-          DEFAULT: "#050816",
-          card: "#0F172A",
+        coal: "#0B0B0A",
+        panel: "#141412",
+        sunken: "#080807",
+        line: "#26251F",
+        paper: {
+          DEFAULT: "#F0EDE4",
+          muted: "#9A937F",
+          subtle: "#6E6859",
         },
         accent: {
-          DEFAULT: "#38BDF8",
-          secondary: "#8B5CF6",
-          success: "#22C55E",
+          DEFAULT: "#E0963C",
+          hover: "#F0B25E",
+          soft: "#2A2115",
         },
-        text: {
-          primary: "#FFFFFF",
-          secondary: "#94A3B8",
-        },
+        success: "#7FA886",
       },
       fontFamily: {
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-in-out",
-        "slide-up": "slideUp 0.5s ease-out",
-        "glow-pulse": "glowPulse 3s ease-in-out infinite",
-        "float": "float 6s ease-in-out infinite",
-        "gradient-shift": "gradientShift 8s ease infinite",
-        "spin-slow": "spin 20s linear infinite",
-        "shimmer": "shimmer 2s linear infinite",
+      fontSize: {
+        "display-2xl": [
+          "clamp(3.5rem, 11vw, 10rem)",
+          { lineHeight: "0.92", letterSpacing: "-0.03em" },
+        ],
+        "display-xl": [
+          "clamp(3rem, 8.5vw, 7rem)",
+          { lineHeight: "0.96", letterSpacing: "-0.02em" },
+        ],
+        display: [
+          "clamp(2.5rem, 6vw, 4.25rem)",
+          { lineHeight: "1.02", letterSpacing: "-0.02em" },
+        ],
+        h1: [
+          "clamp(1.9rem, 4vw, 3rem)",
+          { lineHeight: "1.08", letterSpacing: "-0.015em" },
+        ],
+        h2: [
+          "clamp(1.45rem, 3vw, 2.1rem)",
+          { lineHeight: "1.15", letterSpacing: "-0.01em" },
+        ],
+        h3: ["1.25rem", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
+        "body-lg": ["1.125rem", { lineHeight: "1.75" }],
+        body: ["1rem", { lineHeight: "1.75" }],
+        small: ["0.875rem", { lineHeight: "1.65" }],
+        caption: ["0.75rem", { lineHeight: "1.5" }],
+        "mono-label": [
+          "0.6875rem",
+          { lineHeight: "1.4", letterSpacing: "0.18em", fontWeight: "500" },
+        ],
       },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        glowPulse: {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(56, 189, 248, 0.15)" },
-          "50%": { boxShadow: "0 0 40px rgba(56, 189, 248, 0.3)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        gradientShift: {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
+      maxWidth: {
+        site: "1240px",
+        prose: "38rem",
       },
-      backgroundImage: {
-        "grid-pattern": "linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px)",
-        "radial-glow": "radial-gradient(circle at center, rgba(56,189,248,0.15) 0%, transparent 70%)",
-      },
-      backgroundSize: {
-        "grid": "40px 40px",
+      transitionTimingFunction: {
+        cine: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

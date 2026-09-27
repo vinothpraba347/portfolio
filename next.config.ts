@@ -1,11 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "avatars.githubusercontent.com" },
-      { protocol: "https", hostname: "opengraph.githubassets.com" },
-    ],
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/#work", permanent: true },
+      {
+        source: "/projects/:slug",
+        destination: "/work/:slug",
+        permanent: true,
+      },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/chat", destination: "/", permanent: true },
+    ];
   },
 };
 

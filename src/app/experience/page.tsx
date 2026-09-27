@@ -1,132 +1,90 @@
-"use client";
+import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { SectionHeader } from "@/components/editorial/SectionHeader";
+import { Reveal } from "@/components/editorial/Reveal";
+import { experience } from "@/data/experience";
+import { education } from "@/data/education";
+import { personal } from "@/data/personal";
 
-import { motion } from "framer-motion";
-import {
-  Briefcase,
-  GraduationCap,
-  CheckCircle2,
-  MapPin,
-  Calendar,
-} from "lucide-react";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { GlassCard } from "@/components/shared/GlassCard";
-import { resumeData } from "@/lib/ai/resume-data";
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "Software Engineer at Grasko Solutions — enterprise healthcare frontend systems with React, Next.js, and TypeScript.",
+};
 
 export default function ExperiencePage() {
   return (
-    <PageTransition>
-      <section className="relative mx-auto max-w-3xl px-4 py-20 md:px-8">
-        <SectionHeading
-          eyebrow="Career"
-          title="Experience"
-          description="My professional journey and key highlights."
-        />
+    <section className="mx-auto w-full max-w-site px-5 py-14 md:px-8 md:py-20">
+      <SectionHeader
+        eyebrow="Experience"
+        title="Where I've built."
+        lede="Production enterprise work — real systems, real users, real constraints."
+      />
 
-        <div className="mt-12 relative">
-          <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent md:left-1/2" />
+      <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-8 md:mt-24">
+        <Reveal className="col-span-12 md:col-span-3">
+          <p className="font-serif text-h2 italic text-paper-muted">2024 —</p>
+          <p className="mono-eyebrow mt-2 text-paper-subtle">
+            Present · {experience.location}
+          </p>
+        </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative mb-8 pl-12 md:pl-0"
+        <Reveal delay={0.08} className="col-span-12 md:col-span-8">
+          <h2 className="text-h1 text-paper">{experience.company}</h2>
+          <p className="mono-eyebrow mt-3 text-accent">{experience.role}</p>
+
+          <ul className="mt-10 max-w-prose">
+            {experience.highlights.map((highlight, i) => (
+              <li
+                key={highlight}
+                className="flex items-baseline gap-4 border-t border-line py-4 last:border-b"
+              >
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-sm italic text-paper-subtle"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-small leading-relaxed text-paper-muted">
+                  {highlight}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={personal.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono-eyebrow mt-10 inline-flex items-center gap-1.5 border border-accent/50 px-4 py-2.5 text-accent transition-colors hover:bg-accent hover:text-coal"
           >
-            <div className="absolute left-2.5 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-bg md:left-1/2 md:-translate-x-1/2" />
+            Download resume
+            <ArrowUpRight size={11} aria-hidden="true" />
+          </a>
+        </Reveal>
+      </div>
 
-            <div className="md:w-1/2 md:pr-8">
-              <GlassCard hover={false}>
-                <div className="mb-3 flex items-center gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-secondary">
-                    <Briefcase size={18} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold">
-                      {resumeData.experience.role}
-                    </h3>
-                    <p className="text-xs text-accent">
-                      {resumeData.experience.company}
-                    </p>
-                  </div>
-                </div>
+      <div className="mt-20 grid grid-cols-12 gap-x-6 gap-y-8 border-t border-line pt-6 md:mt-28">
+        <Reveal className="col-span-12 md:col-span-3">
+          <p className="font-serif text-h2 italic text-paper-muted">
+            {education.period.split(" ")[0]} —{" "}
+            {education.period.split(" ").at(-1)}
+          </p>
+          <p className="mono-eyebrow mt-2 text-paper-subtle">
+            Education · {education.location}
+          </p>
+        </Reveal>
 
-                <div className="mb-4 flex flex-wrap gap-3 text-xs text-text-secondary">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={10} />
-                    {resumeData.experience.period}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin size={10} />
-                    {resumeData.experience.location}
-                  </span>
-                </div>
-
-                <ul className="space-y-2">
-                  {resumeData.experience.highlights.map((highlight, i) => (
-                    <motion.li
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.2 + i * 0.05 }}
-                      className="flex items-start gap-2 text-sm text-text-secondary"
-                    >
-                      <CheckCircle2
-                        size={12}
-                        className="mt-1 shrink-0 text-accent-success"
-                      />
-                      <span>{highlight}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </GlassCard>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative pl-12 md:pl-0"
-          >
-            <div className="absolute left-2.5 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent-secondary bg-bg md:left-1/2 md:-translate-x-1/2" />
-
-            <div className="md:w-1/2 md:ml-auto md:pl-8">
-              <GlassCard hover={false}>
-                <div className="mb-3 flex items-center gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accent-secondary to-accent">
-                    <GraduationCap size={18} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold">
-                      {resumeData.education.degree}
-                    </h3>
-                    <p className="text-xs text-accent-secondary">
-                      {resumeData.education.institution}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mb-4 flex flex-wrap gap-3 text-xs text-text-secondary">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={10} />
-                    {resumeData.education.period}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin size={10} />
-                    {resumeData.education.location}
-                  </span>
-                  <span className="rounded bg-white/5 px-2 py-0.5 font-mono">
-                    CGPA: {resumeData.education.cgpa}
-                  </span>
-                </div>
-              </GlassCard>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-    </PageTransition>
+        <Reveal delay={0.08} className="col-span-12 md:col-span-8">
+          <h3 className="font-serif text-h2 text-paper">{education.degree}</h3>
+          <p className="mt-2 text-small text-paper-muted">
+            {education.institution}
+          </p>
+          <p className="mono-eyebrow mt-4 text-paper-subtle">
+            {education.period} · CGPA {education.cgpa}
+          </p>
+        </Reveal>
+      </div>
+    </section>
   );
 }

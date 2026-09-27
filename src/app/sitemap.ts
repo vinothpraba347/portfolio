@@ -1,36 +1,19 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/data/site";
+import { projects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    "",
-    "/chat",
-    "/projects",
-    "/skills",
-    "/experience",
-    "/ai-engineering",
-    "/micro-frontend",
-    "/shared-library",
-    "/github",
-    "/resume",
-    "/contact",
-  ];
-
-  const projectSlugs = [
-    "identity-admin-portals",
-    "member-service-ux",
-    "referral-ux-service",
-    "timesheet-ux-service",
-  ];
+  const routes = ["", "/experience"];
 
   return [
     ...routes.map((route) => ({
-      url: `https://vinoth-ai.vercel.app${route}`,
+      url: `${site.url}${route}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: route === "" ? 1 : 0.8,
     })),
-    ...projectSlugs.map((slug) => ({
-      url: `https://vinoth-ai.vercel.app/projects/${slug}`,
+    ...projects.map((project) => ({
+      url: `${site.url}/work/${project.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,

@@ -1,43 +1,28 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { Home, AlertTriangle } from "lucide-react";
-import { PageTransition } from "@/components/layout/PageTransition";
-import { MagneticButton } from "@/components/shared/MagneticButton";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
-  const router = useRouter();
-
   return (
-    <PageTransition>
-      <section className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent/20 to-accent-secondary/20"
-        >
-          <AlertTriangle size={28} className="text-accent" />
-        </motion.div>
-
-        <h1 className="text-6xl font-bold tracking-tighter">404</h1>
-        <p className="mt-4 text-lg text-text-secondary">
-          This page doesn't exist in the Vinoth AI OS.
-        </p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mt-8"
-        >
-          <MagneticButton onClick={() => router.push("/")}>
-            <Home size={16} className="mr-2" />
-            Return Home
-          </MagneticButton>
-        </motion.div>
-      </section>
-    </PageTransition>
+    <section className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-site flex-col justify-center px-5 py-20 md:px-8">
+      <p className="mono-eyebrow text-paper-subtle">404</p>
+      <h1 className="mt-6 font-serif text-display text-paper">
+        This page doesn&rsquo;t <em className="italic text-accent">exist.</em>
+      </h1>
+      <p className="mt-6 max-w-md text-body-lg text-paper-muted">
+        The page you&rsquo;re looking for was moved, renamed, or never
+        published.
+      </p>
+      <Link
+        href="/"
+        className="group mono-eyebrow mt-10 inline-flex w-fit items-center gap-2 text-paper-muted transition-colors hover:text-paper"
+      >
+        <ArrowLeft
+          size={12}
+          aria-hidden="true"
+          className="transition-transform duration-300 ease-cine group-hover:-translate-x-1"
+        />
+        Back to index
+      </Link>
+    </section>
   );
 }
